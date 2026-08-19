@@ -493,16 +493,17 @@
             return `${diaStr}/${mesStr}/${anoStr}`;
         };
         doc.autoTable({
-            head: [["ITEM", "CPF", "NOME", "DATA DE NASCIMENTO", "DATA DE ÓBITO"]],
+            head: [["ITEM", "CPF", "NOME", "DATA DE NASCIMENTO", "DATA DE ÓBITO", "NOME DA MÃE"]],
             body: data.map((item, index) => [
                 (index + 1).toString(),
                 formattedData(item, "CPF").replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4"),
                 formattedData(item, "FALECIDO(A)"),
                 formattedData(item, "DATA DE NASCIMENTO"),
                 formattedData(item, "DATA DE OBITO"),
+                formattedData(item, "NOME DA MÃE"),
             ]),
             styles: { fontSize: 8, valign: 'middle', halign: 'center', cellPadding: 1, overflow: 'linebreak' },
-            columnStyles: { 0: { cellWidth: 15 }, 1: { cellWidth: 30 }, 2: { cellWidth: 45 }, 3: { cellWidth: 30 }, 4: { cellWidth: 30 }},
+            columnStyles: { 0: { cellWidth: 15 }, 1: { cellWidth: 30 }, 2: { cellWidth: 45 }, 3: { cellWidth: 30 }, 4: { cellWidth: 30 }, 5: { cellWidth: 30 }},
             headStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0], fontSize: 10, fontStyle: 'bold', halign: 'center', valign: 'middle' },
             theme: 'grid',
             margin: { top: 70, left: 20, right: 10 },
