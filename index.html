@@ -527,10 +527,10 @@
     }
 
 
-/*
+
     async function gerarPlanilhaPMT(data) {
         const workbook = XLSX.utils.book_new();
-        const headers = ["CPF", "NOME", "DATA DE NASCIMENTO", "DATA DE ÓBITO"];
+        const headers = ["CPF", "NOME", "DATA DE NASCIMENTO", "DATA DE ÓBITO", "NOME DA MÃE"];
         const outputData = [];
 
         // Processar cada linha de dados
@@ -539,7 +539,8 @@
             const nome = formattedData(item, "FALECIDO(A)") || "Não informado";
             const dataNascimento = formattedData(item, "DATA DE NASCIMENTO") || "Não informado";
             const dataObito = formattedData(item, "DATA DE OBITO") || "Não informado";
-            outputData.push([cpf, nome, dataNascimento, dataObito]);
+            const nomeMae = formattedData(item, "NOME DA MÃE") || "Não informado";
+            outputData.push([cpf, nome, dataNascimento, dataObito, nomeMae]);
         });
 
         // Adicionar cabeçalhos e dados ao worksheet
@@ -557,7 +558,7 @@
         // Salvar o arquivo
         XLSX.writeFile(workbook, filename);
     }
-*/
+
 
     // Inicialização da planilha
     let spreadsheet = jspreadsheet(document.getElementById('spreadsheet'), {
@@ -715,7 +716,7 @@
     }
 
 //------
-
+/*
     const excelInputPMT = document.getElementById('prefeitura-excel-upload');
     const gerarPMTButton = document.getElementById('gerar-planilha-prefeitura');
     if (excelInputPMT && gerarPMTButton) {
@@ -744,7 +745,7 @@
         });
     }
 
-/*
+*/
     const excelInputPMT = document.getElementById('prefeitura-excel-upload');
     const gerarPMTButton = document.getElementById('gerar-planilha-prefeitura');
     if (excelInputPMT && gerarPMTButton) {
@@ -772,7 +773,7 @@
             }
         });
     }
-*/
+
     const voltarButtonFMS = document.getElementById('retornarFMS');
     if (voltarButtonFMS) {
         voltarButtonFMS.addEventListener('click', () => {
